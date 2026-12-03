@@ -10,10 +10,12 @@ jobs:
     # 构建前的一次性检查，当前为漏洞扫描
     # 扫描只依赖源码与依赖树，与目标平台无关，因此在这里跑一次而不是在矩阵里跑六次
     # 失败会阻断 build，从而不会产出未扫描的产物
+    # govulncheck 版本固定到 v1.9.0，@latest 会让同一提交在不同日期得到不同结论，失败时无法复现
     #
     # The one-off checks before a build, currently the vulnerability scan
     # The scan depends only on the source and the dependency tree, not on the target platform, so it runs once here instead of six times in the matrix
     # A failure blocks build, so no artifact is produced without a passing scan
+    # govulncheck is pinned to v1.9.0, because @latest would let the same commit conclude differently on different days and leave a failure unreproducible
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,7 +38,7 @@ jobs:
       - name: Run govulncheck
         working-directory: src
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@latest
+          go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
           "$(go env GOPATH)/bin/govulncheck" ./...
 
   build:
