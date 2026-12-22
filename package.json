@@ -1,6 +1,6 @@
 {
   "name": "midibridgeclient",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "scripts": {
     "test": "node scripts/test.cjs",
     "version": "auto-changelog -p && git add CHANGELOG.md"
