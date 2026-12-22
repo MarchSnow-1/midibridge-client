@@ -185,7 +185,7 @@ func TestIPCAcceptsNonLoopbackAddresses(t *testing.T) {
 // TestIPCRejectsMalformedAddresses 确认语法错误的地址仍会报错
 func TestIPCRejectsMalformedAddresses(t *testing.T) {
 	cases := []string{
-		"127.0.0.1",  // 缺少端口
+		"127.0.0.1",   // 缺少端口
 		"not-an-addr", // 既无 host 也无端口
 	}
 

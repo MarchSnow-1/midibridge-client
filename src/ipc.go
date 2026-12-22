@@ -138,8 +138,8 @@ func (s *IPCServer) removeConn(c *ipcConn) {
 // IPCServer 是 TCP 数据通道的服务端
 // IPCServer is the server side of the TCP data channel
 type IPCServer struct {
-	ln    net.Listener
-	addr  string
+	ln   net.Listener
+	addr string
 	// hello 预先编码好的握手帧，连接建立时最先入队
 	// hello is the pre-encoded handshake frame queued first when a connection is established
 	hello []byte

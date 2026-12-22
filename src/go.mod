@@ -1,6 +1,6 @@
 module github.com/MarchSnow-1/midibridge-client
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/donnie4w/go-logger v0.28.0
